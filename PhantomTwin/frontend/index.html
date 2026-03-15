@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhantomTwin | AI Decoy for Cyber Threats</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">AI Cyber Deception Suite</p>
+                <h1><span>PhantomTwin</span> builds synthetic voices that expose social engineers.</h1>
+                <p class="hero-subtitle">
+                    Create believable digital personas, engage suspicious actors, and let our agent analyse every attempt in real time so your team never loses control of the conversation.
+                </p>
+
+                <div class="hero-ctas">
+                    <button id="generate-persona">Generate a Persona</button>
+                    <button type="button" id="jump-dashboard" class="ghost">Review Threat Log</button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-label">Personas in rotation</span>
+                        <span class="stat-value" id="hero-persona-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Live conversations</span>
+                        <span class="stat-value" id="hero-convo-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Avg. threat score</span>
+                        <span class="stat-value" id="hero-threat-score">N/A</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="persona-preview" id="hero-persona-card">
+                    <h3>Persona Snapshot</h3>
+                    <p class="preview-line"><strong>Name:</strong> <span id="preview-name">TBD</span></p>
+                    <p class="preview-line"><strong>Email:</strong> <span id="preview-email">TBD</span></p>
+                    <p class="preview-line"><strong>Traits:</strong> <span id="preview-traits">TBD</span></p>
+                    <p class="preview-line"><strong>Style:</strong> <span id="preview-style">TBD</span></p>
+                    <p class="preview-line"><strong>Background:</strong></p>
+                    <p class="preview-background" id="preview-background">Use the generator to bring a new decoy to life.</p>
+                </div>
+                <div class="hero-callout">
+                    <p>Protected by multi-layer threat scoring, PhantomTwin keeps the conversation honest.</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="feature-grid">
+                <article>
+                    <h3>Persona Fabrication</h3>
+                    <p>LLM-backed generation with fallback mock data keeps your decoys diverse and mission ready.</p>
+                </article>
+                <article>
+                    <h3>Interaction Guardrail</h3>
+                    <p>Simulate attacker messages and watch how the persona responds before exposing real teams.</p>
+                </article>
+                <article>
+                    <h3>Threat Intelligence</h3>
+                    <p>Scoring, categories, and conversational logs give operators the context to take action.</p>
+                </article>
+            </section>
+
+            <section id="persona-section" class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Persona Management</p>
+                        <h2>Command your decoys</h2>
+                    </div>
+                    <p class="panel-subtitle">Switch personas, inspect their signal, and keep a curated rotation at your fingertips.</p>
+                </div>
+                <div class="control-panel">
+                    <select id="persona-select"></select>
+                </div>
+                <div id="persona-details" class="detail-grid"></div>
+            </section>
+
+            <section id="interaction-section" class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Test Interaction</p>
+                        <h2>Engage suspicious content safely</h2>
+                    </div>
+                    <p class="panel-subtitle">Paste a lure or phishing attempt and watch PhantomTwin reply with skepticism.</p>
+                </div>
+                <div class="input-section">
+                    <textarea id="attacker-message" placeholder="Paste suspicious message here to test against the AI persona..."></textarea>
+                    <button id="send-message">Send Message</button>
+                </div>
+                <div id="response-display"></div>
+            </section>
+
+            <section id="dashboard" class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="eyebrow">Analysis Dashboard</p>
+                        <h2>Real-time telemetry</h2>
+                    </div>
+                    <p class="panel-subtitle">Logs, risk levels, and confidence so security teams can triage with certainty.</p>
+                </div>
+                <div class="panel-grid">
+                    <div>
+                        <h3>Conversation Log</h3>
+                        <div id="conversation-log"></div>
+                    </div>
+                    <div>
+                        <h3>Threat Analysis</h3>
+                        <div id="threat-analysis"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>PhantomTwin - Synthetic persona lab for trained response teams.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

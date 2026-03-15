@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Dropdown</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        select { width: 100%; padding: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Dropdown Debug Test</h1>
+    
+    <div class="debug">
+        <h3>Test Select Element:</h3>
+        <select id="test-select">
+            <option value="">-- Select an option --</option>
+            <option value="1">Option 1</option>
+            <option value="2">Option 2</option>
+            <option value="3">Option 3</option>
+        </select>
+    </div>
+    
+    <div class="debug">
+        <h3>Persona Select (from API):</h3>
+        <select id="persona-select">
+            <option>Loading...</option>
+        </select>
+    </div>
+    
+    <div class="debug">
+        <h3>Console Output:</h3>
+        <pre id="console-output" style="background: white; padding: 10px; min-height: 200px;"></pre>
+    </div>
+    
+    <script>
+        const output = document.getElementById('console-output');
+        function log(message) {
+            output.innerHTML += message + '\n';
+            console.log(message);
+        }
+        
+        log('Page loaded at: ' + new Date().toLocaleTimeString());
+        
+        // Check if select element exists
+        const personaSelect = document.getElementById('persona-select');
+        log('Persona select element found: ' + (personaSelect !== null));
+        
+        // Load personas
+        async function loadPersonas() {
+            try {
+                log('Fetching personas from API...');
+                const response = await fetch('http://127.0.0.1:8001/personas');
+                log('Response status: ' + response.status);
+                
+                const personas = await response.json();
+                log('Personas loaded: ' + personas.length);
+                
+                // Clear and populate
+                personaSelect.innerHTML = '';
+                
+                if (personas.length === 0) {
+                    personaSelect.innerHTML = '<option>No personas found</option>';
+                    return;
+                }
+                
+                personas.forEach((p, index) => {
+                    const option = document.createElement('option');
+                    option.value = p.id;
+                    option.textContent = `${index + 1}. ${p.name}`;
+                    personaSelect.appendChild(option);
+                    log(`Added option ${index + 1}: ${p.name} (ID: ${p.id})`);
+                });
+                
+                log('✓ Dropdown populated successfully!');
+            } catch (error) {
+                log('ERROR: ' + error.message);
+                personaSelect.innerHTML = '<option>Error loading personas</option>';
+            }
+        }
+        
+        // Load on page load
+        window.onload = loadPersonas;
+        
+        // Add change listener
+        personaSelect.addEventListener('change', function() {
+            log('Selected value changed to: ' + this.value);
+            const selectedOption = this.options[this.selectedIndex];
+            log('Selected text: ' + selectedOption.textContent);
+        });
+    </script>
+</body>
+</html>
